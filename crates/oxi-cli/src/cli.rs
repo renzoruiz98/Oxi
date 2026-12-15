@@ -17,7 +17,7 @@ pub struct Cli {
     #[arg(long, global = true)]
     pub provider: Option<String>,
 
-    /// Print diagnostic details to stderr
+    /// Log at debug level (OXI_LOG takes precedence)
     #[arg(short, long, global = true)]
     pub verbose: bool,
 
