@@ -1,0 +1,4 @@
+[toolchain]
+# Pinned so every contributor and CI build with the same compiler
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
