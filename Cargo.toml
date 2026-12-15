@@ -2,6 +2,11 @@
 resolver = "3"
 members = ["crates/*"]
 
+# Dependencies are declared ahead of the tickets that first use them (serde, thiserror, tracing
+# and the internal crates), so silence the unused-workspace-dependency warning until then
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
+
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
