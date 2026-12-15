@@ -1,4 +1,5 @@
 mod cli;
+mod logging;
 mod prompt;
 
 use anyhow::{Context, bail};
@@ -16,14 +17,15 @@ async fn main() -> anyhow::Result<()> {
             .with_context(|| format!("cannot use {} as the working directory", dir.display()))?;
     }
 
-    if cli.verbose {
-        eprintln!(
-            "model={:?} provider={:?} cwd={}",
-            cli.model,
-            cli.provider,
-            std::env::current_dir()?.display()
-        );
-    }
+    // Held until exit: dropping it flushes the buffered log lines
+    let _log_guard = logging::init(cli.verbose);
+
+    tracing::debug!(
+        model = ?cli.model,
+        provider = ?cli.provider,
+        cwd = %std::env::current_dir()?.display(),
+        "starting oxi"
+    );
 
     match cli.command {
         Command::Run { prompt } => {

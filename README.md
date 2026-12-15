@@ -32,6 +32,19 @@ cargo build
 cargo run -- --help
 ```
 
+## Logging
+
+Logs are written to a daily-rotated file (the last 7 are kept) and never to
+stdout or stderr, so the TUI and `oxi run --json` output stay clean.
+
+| Variable | Effect |
+|---|---|
+| `OXI_LOG` | Log filter, e.g. `OXI_LOG=debug` or `OXI_LOG=oxi=trace,warn`. Defaults to `warn` |
+| `OXI_DATA_DIR` | Overrides the data directory (default: the platform data directory plus `oxi`) |
+
+Files live in `<data dir>/logs`, which is `~/.local/share/oxi/logs` on Linux.
+`--verbose` is a shortcut for the `debug` level when `OXI_LOG` is not set.
+
 ## Development checks
 
 ```sh
